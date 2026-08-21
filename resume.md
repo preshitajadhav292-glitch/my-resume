@@ -1,4 +1,4 @@
-PRESHITA JADHAV - DevOps Engineer
+PRESHITA SURESH JADHAV - DevOps Engineer
 
 ## About Me
 Passionate DevOps enthusiast with hands-on experience in CI/CD automation.
@@ -16,3 +16,6 @@ Passionate DevOps enthusiast with hands-on experience in CI/CD automation.
 ## Certifications
 - AWS Certified Cloud Practitioner (In Progress)
 Testing final setup
+
+## GRADUATING:
+- KBTCOE
