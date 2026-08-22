@@ -22,3 +22,4 @@ Testing final setup
 ## Notification Test
 This build should trigger an email notification!
 Testing email debug mode
+Testing fixed email
