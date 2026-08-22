@@ -19,3 +19,5 @@ Testing final setup
 
 ## GRADUATING:
 - KBTCOE
+## Notification Test
+This build should trigger an email notification!
