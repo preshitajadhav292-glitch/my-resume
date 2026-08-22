@@ -21,3 +21,4 @@ Testing final setup
 - KBTCOE
 ## Notification Test
 This build should trigger an email notification!
+Testing email debug mode
