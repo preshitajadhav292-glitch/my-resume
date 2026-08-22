@@ -32,6 +32,29 @@ pipeline {
     }
     
     post {
+        success {
+            echo '🎉 Build succeeded! Sending success email...'
+            emailext(
+                subject: "✅ Jenkins Build SUCCESS: Resume Updated!",
+                body: """
+                    Hello Preshita,
+                    
+                    Your resume has been successfully built and archived!
+                    
+                    📄 Build Number: ${env.BUILD_NUMBER}
+                    📁 Job Name: ${env.JOB_NAME}
+                    🕐 Time: ${env.BUILD_TIMESTAMP}
+                    
+                    🔗 Download your resume from Jenkins:
+                    ${env.BUILD_URL}artifact/resume.pdf
+                    
+                    Congratulations on your automated pipeline! 🎉
+                    
+                    - Jenkins Bot
+                """,
+                to: 'preshitajadhav292@gmail.com'
+            )
+        }
         always {
             echo '🏁 Pipeline execution completed.'
         }
