@@ -32,11 +32,11 @@ pipeline {
             steps {
                 echo '🌐 Deploying resume to Netlify...'
                 sh '''
-                    # Install Netlify CLI
-                    npm install -g netlify-cli@17.0.0
+                    # Install Netlify CLI locally
+                    npm install netlify-cli@17.0.0
                     
-                    # Deploy to Netlify
-                    netlify deploy \
+                    # Deploy using local installation
+                    npx netlify deploy \
                         --prod \
                         --dir=./ \
                         --auth=${NETLIFY_AUTH_TOKEN} \
