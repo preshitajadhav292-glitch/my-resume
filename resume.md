@@ -25,3 +25,4 @@ Testing email debug mode
 Testing fixed email
 Testing Gmail credentials
 Testing Netlify with libvips
+Testing Netlify deployment
