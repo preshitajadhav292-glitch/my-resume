@@ -26,3 +26,4 @@ Testing fixed email
 Testing Gmail credentials
 Testing Netlify with libvips
 Testing Netlify deployment
+Testing recreated pipeline
