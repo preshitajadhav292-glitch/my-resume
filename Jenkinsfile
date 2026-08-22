@@ -1,6 +1,12 @@
 pipeline {
     agent any
 
+    environment {
+        // Add this environment variable
+        NETLIFY_AUTH_TOKEN = credentials('netlify-token')
+        // You'll add the Site ID below
+    }
+
     stages {
         stage('Checkout Code') {
             steps {
@@ -23,9 +29,27 @@ pipeline {
             }
         }
         
+        // NEW: Deploy to Netlify
+        stage('Deploy to Netlify') {
+            steps {
+                echo '🌐 Deploying resume to Netlify...'
+                // Install Netlify CLI locally
+                sh 'npm install netlify-cli@20.1.1'
+                
+                // Deploy with your Site ID
+                sh '''
+                    npx netlify deploy \
+                        --prod \
+                        --dir=./ \
+                        --auth=${NETLIFY_AUTH_TOKEN} \
+                        --site=YOUR_SITE_ID_HERE
+                '''
+            }
+        }
+        
         stage('Completion') {
             steps {
-                echo '✅ Your resume PDF is ready!'
+                echo '✅ Your resume PDF is ready and deployed!'
                 echo '📁 Check the artifacts section of this build.'
             }
         }
@@ -35,23 +59,25 @@ pipeline {
         success {
             echo '🎉 Build succeeded! Sending success email...'
             emailext(
-                subject: "✅ Jenkins Build SUCCESS: Resume Updated!",
+                subject: "✅ Jenkins Build SUCCESS: Resume Deployed!",
                 body: """
                     Hello Preshita,
                     
-                    Your resume has been successfully built and archived!
+                    Your resume has been successfully built and deployed!
                     
                     📄 Build Number: ${env.BUILD_NUMBER}
-                    📁 Job Name: ${env.JOB_NAME}
                     🕐 Time: ${env.BUILD_TIMESTAMP}
-                    
-                    🔗 Download your resume from Jenkins:
-                    ${env.BUILD_URL}artifact/resume.pdf
-                    
-                    Congratulations on your automated pipeline! 🎉
-                    
-                    - Jenkins Bot
+                    🔗 Download: ${env.BUILD_URL}artifact/resume.pdf
+                    🌐 Live: https://YOUR-SITE-ID.netlify.app/resume.pdf
                 """,
+                to: 'preshitajadhav292@gmail.com'
+            )
+        }
+        failure {
+            echo '❌ Build failed!'
+            emailext(
+                subject: "❌ Jenkins Build FAILED",
+                body: "Build #${env.BUILD_NUMBER} failed. Check logs: ${env.BUILD_URL}",
                 to: 'preshitajadhav292@gmail.com'
             )
         }
