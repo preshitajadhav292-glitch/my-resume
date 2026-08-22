@@ -2,9 +2,8 @@ pipeline {
     agent any
 
     environment {
-        // Add this environment variable
         NETLIFY_AUTH_TOKEN = credentials('netlify-token')
-        // You'll add the Site ID below
+        NETLIFY_SITE_ID = '83e2f05d-19d8-439d-8514-5df741a3653f'
     }
 
     stages {
@@ -29,32 +28,24 @@ pipeline {
             }
         }
         
-        // NEW: Deploy to Netlify
         stage('Deploy to Netlify') {
             steps {
                 echo '🌐 Deploying resume to Netlify...'
-                // Install Netlify CLI locally
-                sh 'npm install netlify-cli@20.1.1'
-                
-                // Deploy with your Site ID
                 sh '''
-                    npx netlify deploy \
+                    # Install Netlify CLI
+                    npm install -g netlify-cli@17.0.0
+                    
+                    # Deploy to Netlify
+                    netlify deploy \
                         --prod \
                         --dir=./ \
                         --auth=${NETLIFY_AUTH_TOKEN} \
-                        --site=YOUR_SITE_ID_HERE
+                        --site=${NETLIFY_SITE_ID}
                 '''
             }
         }
-        
-        stage('Completion') {
-            steps {
-                echo '✅ Your resume PDF is ready and deployed!'
-                echo '📁 Check the artifacts section of this build.'
-            }
-        }
     }
-    
+
     post {
         success {
             echo '🎉 Build succeeded! Sending success email...'
@@ -68,7 +59,7 @@ pipeline {
                     📄 Build Number: ${env.BUILD_NUMBER}
                     🕐 Time: ${env.BUILD_TIMESTAMP}
                     🔗 Download: ${env.BUILD_URL}artifact/resume.pdf
-                    🌐 Live: https://YOUR-SITE-ID.netlify.app/resume.pdf
+                    🌐 Live: https://eloquent-pony-cf62a4.netlify.app/resume.pdf
                 """,
                 to: 'preshitajadhav292@gmail.com'
             )
