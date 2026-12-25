@@ -1,64 +1,57 @@
-# Automated Resume CI/CD Pipeline
+# Resume CI/CD Pipeline (Jenkins → Netlify)
 
-This project is a fully automated CI/CD pipeline that builds and deploys my resume using Jenkins, GitHub, and Netlify.
+My resume lives in this repo as Markdown. Every `git push` triggers a Jenkins pipeline that turns it into a PDF with Pandoc, archives it, deploys it to Netlify and emails me the result.
 
-## How It Works
+**Live resume:** https://eloquent-pony-cf62a4.netlify.app/resume.pdf
 
-1. I write my resume in `resume.md` (Markdown format)
-2. Push changes to GitHub
-3. GitHub webhook triggers Jenkins
-4. Jenkins converts Markdown to PDF using Pandoc
-5. Jenkins deploys PDF to Netlify
-6. Email notification sent on success/failure
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
+![Pandoc](https://img.shields.io/badge/Pandoc-555?style=flat-square)
+![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)
+![ngrok](https://img.shields.io/badge/ngrok-1F1E37?style=flat-square&logo=ngrok&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
 
-## Technologies Used
+## How it works
 
-| Tool | Purpose |
-|------|---------|
-| Jenkins | CI/CD automation |
-| GitHub | Source control and webhooks |
-| ngrok | Public tunnel to local Jenkins |
-| Pandoc | Markdown to PDF conversion |
-| Netlify | Live hosting |
-| Gmail SMTP | Email notifications |
-| Linux | Operating system |
+```
+git push ──▶ GitHub webhook ──▶ ngrok tunnel ──▶ Jenkins (local)
+                                                   │
+   Checkout ──▶ Build PDF (Pandoc) ──▶ Archive artifact ──▶ Deploy (Netlify CLI)
+                                                   │
+                                     Email on success or failure
+```
 
-## Live Resume
+| Stage | What happens |
+|---|---|
+| Checkout Code | Jenkins pulls the latest commit from GitHub |
+| Build PDF | `pandoc resume.md -o resume.pdf` with 1-inch margins |
+| Archive PDF | The PDF is saved as a Jenkins build artifact |
+| Deploy to Netlify | Netlify CLI deploys the PDF to the live site |
+| Post actions | Email with the build number and download link on success, or the log link on failure |
 
-View my latest resume here:
-[https://eloquent-pony-cf62a4.netlify.app/resume.pdf](https://eloquent-pony-cf62a4.netlify.app/resume.pdf)
+## Project structure
 
-## Project Structure
+```
+my-resume/
+├── Jenkinsfile   # Declarative pipeline: 4 stages + email notifications
+├── resume.md     # The resume itself, written in Markdown
+└── README.md
+```
 
-## Pipeline Stages
+## Secrets
 
-1. Checkout Code - Pulls latest from GitHub
-2. Build PDF - Converts Markdown to PDF
-3. Archive PDF - Saves artifact in Jenkins
-4. Deploy to Netlify - Uploads to live URL
-5. Send Notification - Email on success/failure
+The Netlify token is stored in Jenkins Credentials (`netlify-token`) and read with `credentials()`, so it never appears in the repo or the build log.
 
-## Notifications
+## What I learned
 
-- Success: Email with download link
-- Failure: Email with error details
+- Writing a declarative Jenkinsfile with stages and post actions
+- Connecting GitHub webhooks to a local Jenkins through ngrok
+- Keeping deploy tokens in Jenkins Credentials instead of in code
+- Deploying static files to Netlify from the CLI
+- Setting up email notifications with the Email Extension plugin
+- Debugging a real pipeline step by step (the commit history shows each fix)
 
-## What I Learned
+## Next steps
 
-- Building CI/CD pipelines from scratch
-- Configuring webhooks between GitHub and Jenkins
-- Using ngrok for local Jenkins tunneling
-- Automating deployments to Netlify
-- Setting up email notifications in Jenkins
-- Troubleshooting real-world DevOps issues
-
-## Future Improvements
-
-- Slack notifications
-- Multiple resume versions (Technical, Manager)
-- DORA metrics dashboard
-- Automatic spell check
-
----
-
-Built with ❤️ by Preshita Jadhav
+- [ ] Move the same pipeline to GitHub Actions so it runs without my laptop
+- [ ] Add a spell-check stage
+- [ ] Add Slack notifications
