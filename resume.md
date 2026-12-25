@@ -15,16 +15,7 @@ Passionate DevOps enthusiast with hands-on experience in CI/CD automation.
 
 ## Certifications
 - AWS Certified Cloud Practitioner (In Progress)
-Testing final setup
 
 ## GRADUATING:
 - KBTCOE
-## Notification Test
-This build should trigger an email notification!
-Testing email debug mode
-Testing fixed email
-Testing Gmail credentials
-Testing Netlify with libvips
-Testing Netlify deployment
-Testing recreated pipeline
 - Added Jenkins Pipeline project
