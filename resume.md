@@ -2,13 +2,15 @@
 title: "PRESHITA JADHAV"
 ---
 
+**Aspiring DevOps Engineer | Docker | Jenkins CI/CD | Linux | Python**
+
 Nashik, Maharashtra (open to Pune / Mumbai / Remote)
 
 preshitajadhav292@gmail.com | [LinkedIn](https://www.linkedin.com/in/preshita-jadhav-581814262) | [GitHub](https://github.com/preshitajadhav292-glitch)
 
 ## Summary
 
-Third-year Computer Engineering student who completed a three-month DevOps internship working with Docker, Jenkins and Linux. Built a Jenkins pipeline that publishes to Netlify on every git push, and a full-stack inventory and billing system for a real client.
+Third-year Computer Engineering student who completed a three-month DevOps internship working with Docker, Jenkins and Linux. Built a Jenkins pipeline that publishes to Netlify on every git push, and a full-stack inventory and billing system for a real client. Seeking a DevOps or cloud internship.
 
 ## Education
 
@@ -26,7 +28,7 @@ CGPA: 8.95 (Semester V). Electives: Cloud Computing, High Performance Computing.
 
 ## Certifications
 
-- Introduction to Kubernetes (LFS158) - The Linux Foundation, Dec 2026
+- Introduction to Kubernetes (LFS158) - The Linux Foundation (ID: LF-5xfjbvtnk3), Dec 2026
 
 ## Experience
 
@@ -37,6 +39,14 @@ CGPA: 8.95 (Semester V). Electives: Cloud Computing, High Performance Computing.
 - Worked in Linux environments, using Git-based workflows for code changes and releases.
 
 ## Projects
+
+**[VYBEE - Shared Music Rooms](https://vybe-seven-pi.vercel.app)**
+
+- Built and deployed a web app for live music rooms and chat; 7 users signed in on one day.
+- Synced YouTube and Audius playback for everyone in a room using a shared room clock.
+- Used Next.js, TypeScript and Supabase (PostgreSQL), with row level security and realtime updates.
+- Added taste matching that scores two listeners on shared artists, genres, moods and listening hours.
+- Set up GitHub Actions to run lint, type, database and two-user browser tests on pull requests.
 
 **[Lokraj Electrical - Inventory & Billing System](https://github.com/preshitajadhav292-glitch/lokraj-electrical)**
 
@@ -54,10 +64,6 @@ CGPA: 8.95 (Semester V). Electives: Cloud Computing, High Performance Computing.
 **[Project Studio - AI Prompt Builder](https://github.com/preshitajadhav292-glitch/studio)**
 
 - Built a FastAPI backend for the OpenRouter API, with a server-side API key and a cached model list.
-
-**[Titan Switchgear - Product Catalogue Website](https://github.com/preshitajadhav292-glitch/titanswitchgear)**
-
-- Designed and built a product catalogue website for a local business using HTML/CSS.
 
 ## Leadership & Activities
 
